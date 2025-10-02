@@ -1,274 +1,472 @@
-# Playwright MCP Agent System
+# AI Test Automation Platform - Backend
 
-A sophisticated multi-agent system for automated testing using Playwright and OpenAI's language models. The system consists of 3 specialized AI agents that work together to provide comprehensive testing solutions.
+FastAPI backend with specialized AI agents for comprehensive test automation.
 
-## 🎯 Architecture Overview
+## Architecture
 
-The system is built around 3 specialized AI agents:
+### Agent System
+- **QA Agent**: Specialized in generating test cases from URLs or user stories
+- **Test Executor Agent**: Executes test cases with detailed reporting using Playwright
+- **POM Agent**: Generates complete Page Object Model frameworks
+- **Orchestrator**: Coordinates agent interactions and manages workflows
 
-### 1. 🔍 QA AI Agent
-**Purpose**: Generate comprehensive test cases from URLs or user stories following industry QA standards.
+### Technology Stack
+- **FastAPI**: Modern, fast web framework for building APIs
+- **MCP (Model Context Protocol)**: Agent framework for AI interactions
+- **OpenAI GPT-4**: Large language model for intelligent responses
+- **Playwright**: Browser automation for test execution
+- **Pydantic**: Data validation and serialization
+- **Uvicorn**: ASGI server for production deployment
 
-**Capabilities**:
-- Analyze websites by navigating to URLs using Playwright
-- Parse user stories and extract acceptance criteria
-- Generate test cases covering functional, UI, API, performance, and security scenarios
-- Follow IEEE 829 test documentation standards
-- Output structured JSON format for integration with other agents
+## Features
 
-**Use Cases**:
-- `"Generate test cases for https://example.com"`
-- `"Create test scenarios for user login functionality"`
-- `"Analyze this user story and create comprehensive test cases"`
+### 🤖 Intelligent QA Agent
+- Analyzes websites and generates comprehensive test cases
+- Parses user stories into actionable test scenarios
+- Follows IEEE 829 test documentation standards
+- Supports functional, UI, API, and performance testing
 
-### 2. 🧪 Test Executor AI Agent
-**Purpose**: Execute test cases with precision and provide detailed QA reporting.
+### 🧪 Advanced Test Executor
+- Executes test cases using Playwright automation
+- Provides detailed pass/fail reporting with evidence
+- Captures screenshots and performance metrics
+- Handles dynamic content and wait strategies
 
-**Capabilities**:
-- Execute test cases using Playwright MCP server
-- Provide PASS/FAIL status with detailed reasoning
-- Capture screenshots and evidence at verification points
-- Generate comprehensive test reports with metrics
-- Handle dynamic waits and error recovery
-- Professional defect reporting with reproduction steps
+### 🏗️ Complete POM Generator
+- Creates full Page Object Model framework structure
+- Generates JavaScript/Playwright test architecture
+- Includes configuration files and automation scripts
+- Follows industry best practices and patterns
 
-**Use Cases**:
-- `"Execute the following test cases: {...}"`
-- `"Run tests and provide detailed execution report"`
-- `"Verify test scenarios with evidence capture"`
-
-### 3. 🏗️ Page Object Model AI Agent
-**Purpose**: Generate complete POM framework structure in JavaScript.
-
-**Capabilities**:
-- Create complete directory structure following POM patterns
-- Generate page object classes with proper locators and methods
-- Create test files, utilities, and configuration files
-- Include automation scripts for setup and execution
-- Follow JavaScript/Playwright best practices
-- Generate production-ready, maintainable code
-
-**Framework Structure**:
-```
-├── pages/
-│   └── [PageName]Page.js
-├── tests/
-│   └── [test-name].test.js
-├── data/
-│   └── TestData.js
-├── utils/
-│   └── TestUtils.js
-├── scripts/
-│   ├── quick-setup.bat
-│   ├── run-parallel.bat
-│   ├── run-sequential.bat
-│   └── validate-setup.bat
-├── playwright.config.js
-├── package.json
-├── README.md
-└── .gitignore
-```
-
-**Use Cases**:
-- `"Generate POM framework for e-commerce website"`
-- `"Create complete test automation structure"`
-- `"Generate Playwright framework with all configurations"`
-
-## 🚀 Getting Started
+## Quick Start
 
 ### Prerequisites
-- Python 3.8+
-- Node.js (for Playwright)
+- Python 3.8 or higher
+- Node.js and npm (for Playwright MCP server)
 - OpenAI API key
+- Git
 
 ### Installation
 
-1. **Clone the repository**:
-```bash
-git clone <repository-url>
-cd MCP_OpenAI
+1. **Clone and navigate to backend:**
+   ```bash
+   cd backend
+   ```
+
+2. **Check dependencies (recommended):**
+   ```bash
+   python check_dependencies.py
+   ```
+
+3. **Create virtual environment:**
+   ```bash
+   python -m venv myenv
+   
+   # Windows
+   myenv\Scripts\activate
+   
+   # Linux/Mac
+   source myenv/bin/activate
+   ```
+
+4. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. **Set up environment variables:**
+   Create a `.env` file:
+   ```env
+   OPENAI_API_KEY=your_openai_api_key_here
+   ```
+
+6. **Start the server:**
+   ```bash
+   python start_api.py
+   ```
+
+   Server will be available at:
+   - API: http://localhost:8000
+   - Documentation: http://localhost:8000/docs
+   - Alternative docs: http://localhost:8000/redoc
+
+## API Endpoints
+
+### Health and Status
+```http
+GET /health
+GET /api/agents/status
+GET /api/agents/commands
 ```
 
-2. **Install Python dependencies**:
-```bash
-pip install -r requirements.txt
+### QA Agent (Test Case Generation)
+```http
+POST /api/chat
+Content-Type: application/json
+
+{
+  "message": "Generate test cases for https://example.com",
+  "agent_type": "qa"
+}
 ```
 
-3. **Set up environment variables**:
-```bash
-# Create .env file
-echo "OPENAI_API_KEY=your_openai_api_key_here" > .env
+### Test Executor Agent
+```http
+POST /api/test-cases/execute
+Content-Type: application/json
+
+{
+  "testCaseIds": ["tc1", "tc2"],
+  "testCases": [
+    {
+      "id": "tc1",
+      "title": "Login Test",
+      "description": "Test user login functionality",
+      "priority": "High",
+      "status": "Ready",
+      "steps": ["Navigate to login", "Enter credentials", "Click login"],
+      "expectedResult": "User should be logged in"
+    }
+  ]
+}
 ```
 
-4. **Install Playwright**:
-```bash
-npx playwright install
+### POM Agent (Framework Generation)
+```http
+POST /api/pom/generate
+Content-Type: application/json
+
+{
+  "requirements": "E-commerce website with login, product catalog, and checkout",
+  "projectName": "ecommerce-tests"
+}
 ```
 
-### Running the System
+## Agent Details
 
-```bash
-python main.py
+### QA Agent (`agents/qa_agent.py`)
+**Specialization**: Test case generation and analysis
+
+**Capabilities**:
+- URL analysis with Playwright navigation
+- User story parsing and breakdown
+- Test case generation following industry standards
+- Risk-based testing approach
+- Comprehensive coverage analysis
+
+**Input Formats**:
+- Website URLs for analysis
+- User stories in standard format
+- Feature descriptions
+- Business requirements
+
+**Output Format**:
+```json
+{
+  "website_analysis": {
+    "url": "https://example.com",
+    "title": "Example Site",
+    "key_features": ["login", "search", "checkout"],
+    "user_flows": ["registration", "purchase"]
+  },
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "User Login Validation",
+      "category": "functional",
+      "priority": "high",
+      "preconditions": ["User account exists"],
+      "test_steps": [
+        {
+          "step": 1,
+          "action": "Navigate to login page",
+          "selector": "[data-testid='login-form']",
+          "expected_result": "Login form is displayed"
+        }
+      ],
+      "expected_outcome": "User successfully logs in",
+      "test_data": {"username": "test@example.com"}
+    }
+  ]
+}
 ```
 
-## 💡 Usage Examples
+### Test Executor Agent (`agents/test_executor_agent.py`)
+**Specialization**: Test case execution and reporting
 
-### Auto-Detection Mode
-The system automatically detects which agent to use based on your request:
+**Capabilities**:
+- Playwright-based test execution
+- Screenshot and evidence capture
+- Performance metrics collection
+- Detailed pass/fail reporting
+- Error analysis and debugging
 
-```bash
-# Automatically routes to QA Agent
-"Generate test cases for https://github.com"
+**Execution Flow**:
+1. Parse test case JSON structure
+2. Set up test environment
+3. Execute test steps sequentially
+4. Capture evidence at each step
+5. Generate comprehensive report
 
-# Automatically routes to Test Executor Agent  
-"Execute test cases with detailed reporting"
-
-# Automatically routes to POM Agent
-"Generate complete POM framework structure"
-
-# Automatically routes to Workflow (all agents)
-"Create complete testing solution for checkout flow"
+**Output Format**:
+```json
+{
+  "execution_summary": {
+    "total_tests": 5,
+    "passed": 4,
+    "failed": 1,
+    "execution_time": "00:02:30",
+    "environment": "Chrome 119.0"
+  },
+  "test_results": [
+    {
+      "test_id": "TC001",
+      "status": "PASS",
+      "execution_time": "00:00:15",
+      "steps_executed": [
+        {
+          "step": 1,
+          "status": "PASS",
+          "actual_result": "Login form displayed",
+          "screenshot": "screenshots/step1.png"
+        }
+      ],
+      "performance_metrics": {
+        "page_load_time": "1.2s",
+        "response_time": "0.3s"
+      }
+    }
+  ]
+}
 ```
 
-### Manual Agent Selection
-You can specify which agent to use:
+### POM Agent (`agents/pom_agent.py`)
+**Specialization**: Page Object Model framework generation
 
-```bash
-# Option 2 in the menu allows manual agent selection
-1. QA Agent - Generate test cases
-2. Test Executor Agent - Execute tests  
-3. POM Agent - Generate framework
-4. Workflow - Complete solution
-5. Auto-detect (default)
+**Capabilities**:
+- Complete project structure creation
+- JavaScript/Playwright integration
+- Configuration file generation
+- Best practices implementation
+- Cross-browser compatibility setup
+
+**Generated Structure**:
+```
+project-name/
+├── pages/              # Page Object classes
+├── tests/              # Test files
+├── data/               # Test data management
+├── utils/              # Utility functions
+├── scripts/            # Automation scripts
+├── playwright.config.js
+├── package.json
+└── README.md
 ```
 
-### Workflow Mode
-For complete end-to-end solutions, use workflow mode:
+## Configuration
 
-```bash
-"Create complete testing solution for user registration flow"
+### Environment Variables
+```env
+# Required
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Optional
+API_HOST=0.0.0.0
+API_PORT=8000
+API_RELOAD=true
+NODE_ENV=development
 ```
-
-This will:
-1. Generate test cases (QA Agent)
-2. Create POM framework (POM Agent)  
-3. Prepare test execution environment (Test Executor Agent)
-
-## 🔧 Configuration
 
 ### Agent Configuration
-Each agent can be configured independently through the `mcp_agent.config.yaml` file:
+Each agent can be configured through the orchestrator:
 
-```yaml
-execution_engine: asyncio
-logger:
-  transports:
-  - console
-  - file
-  level: debug
-  progress_display: true
-  path_settings:
-    path_pattern: logs/mcp-agent-{unique_id}.jsonl
-    unique_id: timestamp
-    timestamp_format: '%Y%m%d_%H%M%S'
-mcp:
-  servers:
-    playwright:
-      command: npx
-      args: 
-      - '@playwright/mcp@latest'
-openai:
-  default_model: gpt-4-1106-preview
+```python
+# Custom agent settings
+agent.model = "gpt-4-1106-preview"
+agent.temperature = 0.7
+agent.max_tokens = 2000
 ```
 
-### Model Settings
-- Default model: `gpt-4-1106-preview`
-- Temperature: `0.7`
-- Max tokens: `2000`
+## Development
 
-## 📊 System Status
+### Project Structure
+```
+backend/
+├── agents/             # AI agent implementations
+│   ├── base_agent.py  # Base agent class
+│   ├── qa_agent.py    # QA specialist agent
+│   ├── test_executor_agent.py # Test execution agent
+│   ├── pom_agent.py   # POM generation agent
+│   └── orchestrator.py # Agent coordination
+├── api/               # FastAPI application
+│   └── main.py       # API endpoints and server
+├── logs/             # Application logs
+├── requirements.txt  # Python dependencies
+└── start_api.py     # Server startup script
+```
 
-Use option 3 in the menu to check system status:
+### Adding New Endpoints
+
+1. **Define Pydantic models:**
+```python
+class NewRequest(BaseModel):
+    parameter: str
+    optional_param: Optional[int] = None
+
+class NewResponse(BaseModel):
+    result: str
+    timestamp: datetime
+```
+
+2. **Create endpoint:**
+```python
+@app.post("/api/new-endpoint", response_model=NewResponse)
+async def new_endpoint(request: NewRequest):
+    # Implementation
+    return NewResponse(result="success", timestamp=datetime.now())
+```
+
+3. **Add agent integration:**
+```python
+result = await orchestrator.process_request(request.parameter, "agent_type")
+```
+
+### Error Handling
+
+The API implements comprehensive error handling:
+
+```python
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request, exc):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "error": exc.detail,
+            "timestamp": datetime.now().isoformat(),
+            "path": str(request.url)
+        }
+    )
+```
+
+### Logging
+
+Structured logging is implemented throughout:
+
+```python
+import logging
+logger = logging.getLogger(__name__)
+
+logger.info("Processing request", extra={"user_id": user_id})
+logger.error("Request failed", extra={"error": str(e)})
+```
+
+## Deployment
+
+### Development
+```bash
+python start_api.py
+```
+
+### Production
+```bash
+uvicorn api.main:app --host 0.0.0.0 --port 8000 --workers 4
+```
+
+### Docker (Optional)
+```dockerfile
+FROM python:3.9-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+EXPOSE 8000
+
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+## Testing
+
+### Unit Tests
+```bash
+pytest tests/
+```
+
+### API Testing
+```bash
+# Test health endpoint
+curl http://localhost:8000/health
+
+# Test chat endpoint
+curl -X POST http://localhost:8000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Generate test cases for login"}'
+```
+
+### Load Testing
+```bash
+# Using Apache Bench
+ab -n 100 -c 10 http://localhost:8000/health
+```
+
+## Monitoring
+
+### Health Checks
+The `/health` endpoint provides comprehensive system status:
 - Agent initialization status
-- Available commands
-- Execution history
-- System health
+- OpenAI API connectivity
+- System resource usage
+- Recent error rates
 
-## 🎯 Command Reference
+### Logging
+Logs are stored in the `logs/` directory with rotation:
+- Application logs: `app.log`
+- Error logs: `error.log`
+- Agent logs: `agent.log`
 
-| Command | Description | Agent |
-|---------|-------------|-------|
-| `qa` | Generate test cases from URLs/user stories | QA Agent |
-| `executor` | Execute test cases with detailed reporting | Test Executor |
-| `pom` | Generate complete POM framework | POM Agent |
-| `workflow` | Execute complete testing workflow | All Agents |
-| `status` | Show system and agent status | System |
-| `help` | Show available commands | System |
+## Troubleshooting
 
-## 🏗️ Architecture Details
+### Common Issues
 
-### Base Agent Class
-All agents inherit from `BaseAgent` which provides:
-- Common initialization and cleanup
-- LLM integration with OpenAI
-- Playwright MCP server connection
-- Error handling and logging
-- Message processing pipeline
+1. **OpenAI API Key Issues**
+   ```bash
+   # Verify key is set
+   echo $OPENAI_API_KEY
+   
+   # Test API connectivity
+   curl -H "Authorization: Bearer $OPENAI_API_KEY" \
+        https://api.openai.com/v1/models
+   ```
 
-### Agent Orchestrator
-The `AgentOrchestrator` class:
-- Routes requests to appropriate agents
-- Manages agent lifecycle
-- Handles workflow coordination
-- Provides system status and monitoring
-- Auto-detects agent requirements
+2. **Agent Initialization Failures**
+   - Check MCP server configuration
+   - Verify Playwright installation
+   - Review agent logs for specific errors
 
-### Message Processing Flow
-1. User input received
-2. Agent type detection (auto or manual)
-3. Message preprocessing by specific agent
-4. LLM processing with agent-specific instructions
-5. Result post-processing and formatting
-6. Response delivery to user
+3. **Performance Issues**
+   - Monitor memory usage during agent operations
+   - Check OpenAI API rate limits
+   - Review concurrent request handling
 
-## 🔍 Logging and Monitoring
+### Debug Mode
+Enable debug logging:
+```python
+import logging
+logging.basicConfig(level=logging.DEBUG)
+```
 
-- All agent activities are logged to `logs/` directory
-- JSON-formatted logs with timestamps
-- Separate log files per session
-- Debug level logging for troubleshooting
+## Contributing
 
-## 🚨 Error Handling
+1. Follow PEP 8 style guidelines
+2. Add type hints to all functions
+3. Include comprehensive docstrings
+4. Write unit tests for new features
+5. Update API documentation
 
-The system includes comprehensive error handling:
-- Agent initialization failures
-- API key validation
-- Network connectivity issues
-- Playwright browser errors
-- LLM processing errors
-- Graceful degradation and recovery
+## Security Considerations
 
-## 🤝 Contributing
-
-1. Follow the coding patterns in `.cursor/rules/custom-rules.mdc`
-2. Maintain clean, simple solutions
-3. Avoid code duplication
-4. Include proper error handling
-5. Add comprehensive documentation
-
-## 📝 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-For issues and questions:
-1. Check the logs in `logs/` directory
-2. Verify OpenAI API key is set correctly
-3. Ensure Playwright is installed and updated
-4. Review system status using option 3 in the menu
-
-## 🔄 Version History
-
-- **v2.0.0**: Multi-agent architecture with QA, Test Executor, and POM agents
-- **v1.0.0**: Single agent Playwright automation system
+- **API Key Protection**: Never commit API keys to version control
+- **Input Validation**: All inputs are validated with Pydantic
+- **Rate Limiting**: Implement rate limiting for production use
+- **CORS Configuration**: Properly configure CORS for frontend domains

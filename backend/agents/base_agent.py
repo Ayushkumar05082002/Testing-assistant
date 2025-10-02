@@ -41,11 +41,20 @@ class BaseAgent(ABC):
                 self.mcp_agent_app = await self.mcp_context.__aenter__()
                 
                 # Create and initialize agent
-                self.agent = Agent(
-                    name=self.name,
-                    instruction=self.instruction,
-                    server_names=["playwright"]
-                )
+                # Try with playwright first, fallback to no servers if it fails
+                try:
+                    self.agent = Agent(
+                        name=self.name,
+                        instruction=self.instruction,
+                        server_names=["playwright"]
+                    )
+                except Exception as playwright_error:
+                    print(f"⚠️ Playwright MCP server not available for {self.name}, continuing without browser automation tools: {str(playwright_error)}")
+                    self.agent = Agent(
+                        name=self.name,
+                        instruction=self.instruction,
+                        server_names=[]
+                    )
                 
                 # Initialize agent and attach LLM
                 await self.agent.initialize()

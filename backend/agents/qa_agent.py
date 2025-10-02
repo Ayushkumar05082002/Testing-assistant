@@ -18,9 +18,9 @@ class QAAgent(BaseAgent):
             - Extract business logic and user journeys
         
         2. User Story Analysis:
-            - Parse user stories in standard format (As a... I want... So that...)
-            - Identify acceptance criteria and edge cases
-            - Map user stories to testable scenarios
+            - Parse user stories or instructions in standard format (As a... I want... So that...)
+            - Identify acceptance criteria and edge cases(if provided)
+            - Map user stories to testable scenarios(if provided)
             - Consider positive, negative, and boundary test cases
         
         3. Test Case Standards:
@@ -43,7 +43,7 @@ class QAAgent(BaseAgent):
             - Defect prevention mindset
         
         Output Format:
-        - Structured JSON format with test case details
+        - Structured JSON format with test case details and Numbering of test cases
         - Clear categorization and prioritization
         - Actionable test steps with expected outcomes
         - Integration points for Test Executor Agent

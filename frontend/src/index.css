@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Advanced Test Automation Design System */
+
+@layer base {
+  :root {
+    /* Dark developer theme */
+    --background: 224 15% 8%;
+    --foreground: 210 40% 95%;
+
+    --card: 224 15% 10%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 224 15% 10%;
+    --popover-foreground: 210 40% 95%;
+
+    /* AI-themed primary colors */
+    --primary: 235 100% 65%;
+    --primary-foreground: 224 15% 8%;
+    --primary-glow: 235 100% 75%;
+
+    /* Secondary tech colors */
+    --secondary: 224 15% 15%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 224 15% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 190 100% 60%;
+    --accent-foreground: 224 15% 8%;
+
+    /* Status colors */
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 224 15% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 224 15% 18%;
+    --input: 224 15% 15%;
+    --ring: 235 100% 65%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients for AI theme */
+    --gradient-primary: linear-gradient(135deg, hsl(235 100% 65%), hsl(190 100% 60%));
+    --gradient-card: linear-gradient(145deg, hsl(224 15% 10%), hsl(224 15% 12%));
+    --gradient-accent: linear-gradient(90deg, hsl(235 100% 65% / 0.1), hsl(190 100% 60% / 0.1));
+    
+    /* Shadows with AI glow */
+    --shadow-glow: 0 0 30px hsl(235 100% 65% / 0.2);
+    --shadow-card: 0 4px 20px hsl(224 15% 5% / 0.5);
+    --shadow-intense: 0 0 50px hsl(235 100% 65% / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  }
+
+  /* Chat and test case specific animations */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px hsl(235 100% 65% / 0.2); }
+    50% { box-shadow: var(--shadow-intense); }
+  }
+
+  @keyframes slide-up {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes type-indicator {
+    0%, 60%, 100% { opacity: 0.4; }
+    30% { opacity: 1; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
